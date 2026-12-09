@@ -211,7 +211,7 @@
   <section class="section" id="enquire" aria-labelledby="enquire-title">
     <div class="wrap contact-grid">
       <div class="brief" id="print-box">
-        <form id="print-form" method="post" action="mailto:tom@rustlermediaco.com" enctype="text/plain" data-endpoint="https://api.web3forms.com/submit" data-key="" data-to="tom@rustlermediaco.com" novalidate>
+        <form id="print-form" method="post" action="mailto:tom@rustlermediaco.com" enctype="text/plain" data-endpoint="https://api.web3forms.com/submit" data-key="" data-to="tom@rustlermediaco.com" data-edition="One of 25, signed and numbered" novalidate>
           <section class="step-panel">
             <h2 id="enquire-title" tabindex="-1">Enquire about a print.</h2>
             <p class="step-lede">Pick the print and a size, add a frame if you want one, then where to send the reply. Tom replies by email to confirm it, with the delivery cost and a price for the frame if you want one.</p>
@@ -292,6 +292,10 @@
               <label for="p-notes">Anything else <span class="opt">optional</span></label>
               <textarea id="p-notes" name="notes" rows="4"></textarea>
             </div>
+            <div class="list-optin">
+              <label class="tick"><input type="checkbox" name="list" value="Yes" aria-describedby="p-list-hint"><span class="box">Email me when new prints are ready</span></label>
+              <p class="hint" id="p-list-hint">Leave it unticked and your details are only used to answer this enquiry.</p>
+            </div>
 
             <p class="hp" aria-hidden="true"><label>Leave this field empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></p>
 
@@ -332,6 +336,35 @@
           <li>Nothing is charged until you and Tom have agreed on the print.</li>
         </ol>
       </aside>
+    </div>
+  </section>
+
+  <section class="signup" id="list" aria-labelledby="list-title" hidden>
+    <div class="wrap signup-grid">
+      <div>
+        <p class="eyebrow">The list</p>
+        <h2 id="list-title">Not ready yet? Join the list.</h2>
+        <p>Leave your email and Tom will let you know when new prints are ready.</p>
+      </div>
+      <div>
+        <form id="list-form" class="signup-form" method="post" novalidate>
+          <div class="field">
+            <label for="l-email">Your email</label>
+            <div class="signup-row">
+              <input id="l-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="l-note">
+              <button class="btn btn-primary" type="submit">Join the list</button>
+            </div>
+            <p class="error">That email address doesn&rsquo;t look right.</p>
+          </div>
+          <p class="hp" aria-hidden="true"><label>Leave this field empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></p>
+          <p class="form-note" id="l-note">Only used for news about prints. Ask to come off the list any time.</p>
+          <p class="signup-fail" role="alert" hidden>That didn&rsquo;t go through. Try again, or email <a href="mailto:tom@rustlermediaco.com">tom@rustlermediaco.com</a>.</p>
+        </form>
+        <div class="signup-done" role="status" tabindex="-1" hidden>
+          <h3>You&rsquo;re on the list.</h3>
+          <p>Tom will email you when new prints are ready.</p>
+        </div>
+      </div>
     </div>
   </section>
 </main>

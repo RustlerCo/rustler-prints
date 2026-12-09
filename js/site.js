@@ -28,6 +28,26 @@
     return Array.prototype.slice.call(form.querySelectorAll('[name=' + name + ']:checked')).map(function (c) { return c.value; });
   }
   function val(form, n) { var el = form.elements[n]; return el && el.value ? el.value.trim() : ''; }
+  // Where a form sends to, or '' if nothing is connected yet (a service that needs a key counts only once the key is in).
+  function sendTarget(form) {
+    var endpoint = form.getAttribute('data-endpoint') || '', key = form.getAttribute('data-key') || '';
+    if (form.hasAttribute('data-key') && !key) endpoint = '';
+    return { endpoint: endpoint, key: key };
+  }
+  // POST a form's fields. Resolves when the service says it took them, rejects otherwise.
+  function postForm(endpoint, data) {
+    var body = data;
+    if (/script\.google\.com/.test(endpoint)) {  // the studio's own mailer reads plain form fields
+      body = new URLSearchParams();
+      data.forEach(function (v, k) { body.append(k, v); });
+    }
+    return fetch(endpoint, { method: 'POST', body: body, headers: { 'Accept': 'application/json' } })
+      .then(function (r) {
+        if (!r.ok) throw new Error(String(r.status));
+        // Web3Forms answers 200 even when it refuses a message, with success:false in the body
+        return r.json ? r.json().then(function (b) { if (b && b.success === false) throw new Error(b.message || 'refused'); }, function () {}) : null;
+      });
+  }
 
   // ------------------------------------------------------------------
   // Send-and-finish, shared by the brief form and the print enquiry.
@@ -62,9 +82,8 @@
       var endpoint = form.getAttribute('data-endpoint') || ''; // read at send time so it can be set after load
       // A service that needs a key (data-key is present) is only used once the key is filled in.
       // Until then the form falls back to the visitor's mail app, exactly as before.
-      var needsKey = form.hasAttribute('data-key');
-      var key = form.getAttribute('data-key') || '';
-      if (needsKey && !key) endpoint = '';
+      var key = sendTarget(form).key;
+      endpoint = sendTarget(form).endpoint;
 
       if (endpoint) {
         btn.disabled = true; btn.textContent = 'Sending…';
@@ -75,12 +94,8 @@
         data.append('_subject', cfg.subject());       // Formspree and Basin use this name instead
         data.append('from_name', 'Rustler Collective website');
         data.append('message', text);                 // the whole enquiry as one readable block
-        fetch(endpoint, { method: 'POST', body: data, headers: { 'Accept': 'application/json' } })
-          .then(function (r) {
-            if (!r.ok) throw new Error(String(r.status));
-            // Web3Forms answers 200 even when it refuses a message, with success:false in the body
-            return r.json ? r.json().then(function (body) { if (body && body.success === false) throw new Error(body.message || 'refused'); }, function () {}) : null;
-          })
+        if (cfg.extra) { var ex = cfg.extra(); Object.keys(ex).forEach(function (k) { data.set(k, ex[k]); }); }
+        postForm(endpoint, data)
           .then(function () { finish('sent', text); })
           .catch(function () { btn.disabled = false; btn.textContent = label; window.location.href = mailtoHref(text); finish('mail', text); });
       } else {
@@ -291,6 +306,41 @@
   var printForm = document.getElementById('print-form');
   if (printForm) setupPrintForm(printForm);
 
+  // ------------------------------------------------------------------
+  // Mailing list sign-up. It sends to the same place as the enquiry form, and it
+  // only appears once that place is connected, so the box never goes nowhere.
+  // ------------------------------------------------------------------
+  var listForm = document.getElementById('list-form');
+  if (listForm) setupListForm(listForm);
+
+  function setupListForm(form) {
+    var section = form.closest('.signup');
+    var source = form.getAttribute('data-endpoint') ? form : (document.getElementById('print-form') || document.getElementById('brief-form'));
+    if (!source || !sendTarget(source).endpoint) return;   // nothing connected yet: stay hidden
+    section.hidden = false;
+    var email = form.elements.email, btn = form.querySelector('button[type=submit]');
+    var fail = form.querySelector('.signup-fail'), done = section.querySelector('.signup-done');
+    email.addEventListener('input', function () { if (validEmail(email.value)) setInvalid(email, false); });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var hp = form.querySelector('.hp input');
+      if (hp && hp.value) return; // honeypot filled: silently drop
+      if (!setInvalid(email, !validEmail(email.value))) { email.focus(); return; }
+      var to = sendTarget(source), label = btn.textContent, data = new FormData();
+      data.set('form', 'list');
+      data.set('email', email.value.trim());
+      if (to.key) data.set('access_key', to.key);
+      data.set('subject', 'Mailing list sign-up');
+      data.set('_subject', 'Mailing list sign-up');
+      data.set('from_name', 'Rustler Collective website');
+      data.set('message', 'Please add this address to the prints mailing list: ' + email.value.trim());
+      btn.disabled = true; btn.textContent = 'Joining…'; fail.hidden = true;
+      postForm(to.endpoint, data).then(function () {
+        form.hidden = true; done.hidden = false; done.focus();
+      }).catch(function () { btn.disabled = false; btn.textContent = label; fail.hidden = false; });
+    });
+  }
+
   function setupPrintForm(form) {
     var prints = Array.prototype.slice.call(form.querySelectorAll('input[name=print]'));
     var printSet = prints[0].closest('.fieldset');
@@ -328,31 +378,78 @@
       if (first) first.focus();
       return ok;
     }
-    function compose() {
-      var L = [];
-      L.push('Print enquiry for Rustler Collective');
-      L.push('------------------------------------');
-      L.push('Print: ' + (picked(form, 'print')[0] || 'Not given'));
-      if (picked(form, 'version').length) L.push('Version: ' + picked(form, 'version')[0]);
+    // The enquiry is written as a quote sheet: who, which print, then the price lines
+    // Tom completes (frame and delivery) before he replies.
+    var ref = '';
+    function two(n) { return (n < 10 ? '0' : '') + n; }
+    function makeRef() {
+      var d = new Date();
+      return 'RCP-' + String(d.getFullYear()).slice(2) + two(d.getMonth() + 1) + two(d.getDate()) + '-' + two(d.getHours()) + two(d.getMinutes());
+    }
+    function longDate() {
+      var d = new Date(), M = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+      return d.getDate() + ' ' + M[d.getMonth()] + ' ' + d.getFullYear();
+    }
+    function fromPrice() {
+      var all = Array.prototype.slice.call(form.querySelectorAll('input[name="size"][data-price]')).map(function (i) { return +i.getAttribute('data-price'); });
+      return all.length ? Math.min.apply(null, all) : 0;
+    }
+    function details() {
       var sizeInput = form.querySelector('input[name="size"]:checked');
-      var price = sizeInput ? sizeInput.getAttribute('data-price') : '';
-      L.push('Size: ' + (picked(form, 'size')[0] || 'Not chosen'));
-      if (price) L.push('Print price shown: $' + price);
-      L.push('Frame: ' + (picked(form, 'frame')[0] ? picked(form, 'frame')[0] + ' (to be quoted)' : 'No frame, print only'));
-      if (val(form, 'wall')) L.push('Where it will hang: ' + val(form, 'wall'));
-      L.push('Deliver to: ' + (val(form, 'deliver') || 'Not given') + ' (delivery to be quoted)');
+      return {
+        print: picked(form, 'print')[0] || 'Not sure yet',
+        version: picked(form, 'version')[0] || '',
+        size: picked(form, 'size')[0] || 'Not chosen',
+        price: sizeInput ? (sizeInput.getAttribute('data-price') || '') : '',
+        frame: picked(form, 'frame')[0] || '',
+        wall: val(form, 'wall'), deliver: val(form, 'deliver'),
+        name: val(form, 'name'), email: val(form, 'email'), phone: val(form, 'phone'), notes: val(form, 'notes'),
+        list: !!(form.elements.list && form.elements.list.checked),
+        edition: form.getAttribute('data-edition') || ''
+      };
+    }
+    function compose() {
+      ref = makeRef();
+      var d = details(), L = [];
+      L.push('RUSTLER COLLECTIVE');
+      L.push('Print enquiry and quote sheet');
+      L.push('Ref: ' + ref);
+      L.push('Date: ' + longDate());
       L.push('');
-      L.push('From: ' + val(form, 'name'));
-      L.push('Email: ' + val(form, 'email'));
-      if (val(form, 'phone')) L.push('Phone: ' + val(form, 'phone'));
-      if (val(form, 'notes')) { L.push(''); L.push('Notes:'); L.push(val(form, 'notes')); }
+      L.push('CUSTOMER');
+      L.push('Name: ' + d.name);
+      L.push('Email: ' + d.email);
+      if (d.phone) L.push('Phone: ' + d.phone);
+      L.push('Deliver to: ' + (d.deliver || 'Not given'));
+      L.push('Mailing list: ' + (d.list ? 'Yes, add me' : 'No'));
+      L.push('');
+      L.push('PRINT');
+      L.push('Print: ' + d.print);
+      if (d.version) L.push('Version: ' + d.version);
+      L.push('Size: ' + d.size);
+      if (d.edition) L.push('Edition: ' + d.edition);
+      L.push('Frame: ' + (d.frame || 'No frame, print only'));
+      if (d.wall) L.push('Where it will hang: ' + d.wall);
+      L.push('');
+      L.push('QUOTE');
+      L.push('Print: ' + (d.price ? '$' + d.price : 'from $' + fromPrice() + ', size not chosen yet'));
+      if (d.frame) L.push(d.frame + ': to be quoted');
+      L.push('Delivery' + (d.deliver ? ' to ' + d.deliver : '') + ': to be quoted');
+      L.push('Total: to be confirmed by Tom');
+      if (d.notes) { L.push(''); L.push('NOTES'); L.push(d.notes); }
+      L.push('');
+      L.push('Sent from the Rustler Collective prints page');
       return L.join('\n');
     }
     function subject() {
-      return 'Print enquiry — ' + (picked(form, 'print')[0] || 'not sure yet') + ' — ' + val(form, 'name');
+      return 'Print enquiry ' + ref + ': ' + (picked(form, 'print')[0] || 'print not chosen') + ', ' + val(form, 'name');
+    }
+    function extra() {
+      var d = details();
+      return { form: 'print', ref: ref, price: d.price, from_price: String(fromPrice()), edition: d.edition, list: d.list ? 'Yes' : 'No', replyto: d.email };
     }
 
-    wireEnquiry(form, { validate: validate, compose: compose, subject: subject });
+    wireEnquiry(form, { validate: validate, compose: compose, subject: subject, extra: extra });
 
     // The button on each print pre-selects it before the page scrolls to the form.
     Array.prototype.slice.call(document.querySelectorAll('[data-print]')).forEach(function (a) {

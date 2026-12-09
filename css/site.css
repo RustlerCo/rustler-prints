@@ -411,3 +411,20 @@ p{margin:0 0 1em}
 
 /* Draft banner — remove before launch */
 .draft-note{background:var(--rust);color:#fff;font-family:var(--mono);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;text-align:center;padding:.5rem var(--gutter)}
+
+/* Mailing list: the opt-in tick on the enquiry form, and the sign-up band above the footer */
+.list-optin{margin-bottom:1.35rem}
+.list-optin .hint{margin:.6rem 0 0}
+.signup{background:var(--sand);padding:clamp(2.5rem,6vw,4rem) 0}
+.signup[hidden],.signup-form[hidden],.signup-done[hidden],.signup-fail[hidden]{display:none}
+.signup-grid{display:grid;gap:1.5rem}
+.signup h2{font-size:clamp(1.6rem,4vw,2.4rem);margin:0 0 .75rem}
+.signup p{max-width:34rem}
+.signup-form .field{margin-bottom:0}
+.signup-row{display:flex;flex-wrap:wrap;gap:.6rem}
+.signup-row input{flex:999 1 15rem;width:auto;min-width:0;background:var(--paper)}
+.signup-row .btn{flex:1 1 auto;min-height:54px}
+.signup-fail{margin:.9rem 0 0;font-size:.95rem}
+.signup-done{outline:none}
+.signup-done h3{margin:0 0 .5rem}
+@media (min-width:860px){.signup-grid{grid-template-columns:1fr 1fr;gap:3rem;align-items:center}}
