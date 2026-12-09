@@ -213,7 +213,7 @@
   <section class="section" id="enquire" aria-labelledby="enquire-title">
     <div class="wrap contact-grid">
       <div class="brief" id="print-box">
-        <form id="print-form" method="post" action="mailto:tom@rustlermediaco.com" enctype="text/plain" data-endpoint="https://api.web3forms.com/submit" data-key="" data-to="tom@rustlermediaco.com" data-edition="One of 25, signed and numbered" novalidate>
+        <form id="print-form" method="post" action="mailto:tom@rustlermediaco.com" enctype="text/plain" data-endpoint="https://script.google.com/macros/s/AKfycbySBPzWcPXgNcBpMaNfvZqyUNjQWP8IRMxJhM2caJtREnwjUyXdAHa6J9vvYncgN0_r/exec" data-to="tom@rustlermediaco.com" data-edition="One of 25, signed and numbered" novalidate>
           <section class="step-panel">
             <h2 id="enquire-title" tabindex="-1">Enquire about a print.</h2>
             <p class="step-lede">Pick the print and a size, add a frame if you want one, then where to send the reply. Tom replies by email to confirm it, with the delivery cost and a price for the frame if you want one.</p>
@@ -306,6 +306,7 @@
               <button class="btn btn-primary send" type="submit">Send the enquiry</button>
             </div>
             <p class="form-note">Goes straight to Tom. No payment is taken on this site.</p>
+            <p class="send-fail" role="alert" hidden>That didn&rsquo;t send. Check your connection and press send again. If it keeps happening, email <a href="mailto:tom@rustlermediaco.com">tom@rustlermediaco.com</a>.</p>
           </section>
         </form>
 
@@ -313,6 +314,7 @@
           <p class="eyebrow" data-done="sent">Sent</p>
           <h3 data-done="sent">Thanks. Tom has your enquiry.</h3>
           <p data-done="sent">You&rsquo;ll get a reply by email with the options for that print.</p>
+          <p class="done-ref" data-done="sent" hidden>Your reference: <strong></strong></p>
 
           <p class="eyebrow" data-done="mail">Almost there</p>
           <h3 data-done="mail">Your enquiry is written. Hit send in your mail app.</h3>

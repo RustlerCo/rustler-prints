@@ -41,8 +41,14 @@
       body = new URLSearchParams();
       data.forEach(function (v, k) { body.append(k, v); });
     }
-    return fetch(endpoint, { method: 'POST', body: body, headers: { 'Accept': 'application/json' } })
+    var opts = { method: 'POST', body: body, headers: { 'Accept': 'application/json' } }, timer;
+    if (window.AbortController) {            // give up after 30 seconds instead of leaving "Sending…" on screen forever
+      var stop = new AbortController(); opts.signal = stop.signal;
+      timer = setTimeout(function () { stop.abort(); }, 30000);
+    }
+    return fetch(endpoint, opts)
       .then(function (r) {
+        clearTimeout(timer);
         if (!r.ok) throw new Error(String(r.status));
         // Web3Forms answers 200 even when it refuses a message, with success:false in the body
         return r.json ? r.json().then(function (b) { if (b && b.success === false) throw new Error(b.message || 'refused'); }, function () {}) : null;
@@ -95,9 +101,15 @@
         data.append('from_name', 'Rustler Collective website');
         data.append('message', text);                 // the whole enquiry as one readable block
         if (cfg.extra) { var ex = cfg.extra(); Object.keys(ex).forEach(function (k) { data.set(k, ex[k]); }); }
+        var fail = form.querySelector('.send-fail');
+        if (fail) fail.hidden = true;
         postForm(endpoint, data)
           .then(function () { finish('sent', text); })
-          .catch(function () { btn.disabled = false; btn.textContent = label; window.location.href = mailtoHref(text); finish('mail', text); });
+          .catch(function () {
+            btn.disabled = false; btn.textContent = label;
+            if (fail) { fail.hidden = false; fail.scrollIntoView({ block: 'nearest' }); }   // say so, and let them try again
+            else { window.location.href = mailtoHref(text); finish('mail', text); }
+          });
       } else {
         window.location.href = mailtoHref(text);
         finish('mail', text);
@@ -109,6 +121,12 @@
       if (cfg.onFinish) cfg.onFinish();
       box.classList.add('sent');
       done.setAttribute('data-mode', mode);
+      var refLine = box.querySelector('.done-ref');
+      if (refLine) {
+        var r = mode === 'sent' && cfg.reference ? cfg.reference() : '';
+        refLine.hidden = !r;
+        if (r) refLine.querySelector('strong').textContent = r;
+      }
       if (mode === 'mail') {
         box.querySelector('.brief-text').textContent = text;
         box.querySelector('.mail-again').setAttribute('href', mailtoHref(text));
@@ -449,7 +467,7 @@
       return { form: 'print', ref: ref, price: d.price, from_price: String(fromPrice()), edition: d.edition, list: d.list ? 'Yes' : 'No', replyto: d.email };
     }
 
-    wireEnquiry(form, { validate: validate, compose: compose, subject: subject, extra: extra });
+    wireEnquiry(form, { validate: validate, compose: compose, subject: subject, extra: extra, reference: function () { return ref; } });
 
     // The button on each print pre-selects it before the page scrolls to the form.
     Array.prototype.slice.call(document.querySelectorAll('[data-print]')).forEach(function (a) {
