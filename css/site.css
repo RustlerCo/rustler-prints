@@ -434,3 +434,101 @@ p{margin:0 0 1em}
 .brief-done .done-ref{margin:1.1rem 0 0;font-size:.9rem;opacity:.9}
 .brief-done .done-ref[hidden]{display:none}
 .brief-done .done-ref strong{font-family:var(--mono);font-weight:600;letter-spacing:.06em;white-space:nowrap}
+
+/* ---------- See it on your wall (js/wall.js) ---------- */
+.btn[hidden]{display:none}
+.print-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:auto}
+.print .print-actions .btn{margin-top:0;align-self:auto;flex:0 1 auto}
+.wall-on .print .print-actions .btn{flex:1 1 auto}
+.wall-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.25rem 2.5rem;margin-top:clamp(2rem,5vw,3rem);padding:clamp(1.25rem,3vw,2rem);background:var(--paper);border:1px solid var(--line)}
+.wall-cta[hidden]{display:none}
+.wall-cta > div{flex:1 1 20rem;min-width:0}
+.wall-cta h3{margin:0 0 .4rem}
+.wall-cta p{margin:0;max-width:34rem}
+.wall-cta .eyebrow{margin:0 0 .6rem}
+.wall-cta .btn{width:100%}
+@media (min-width:760px){.wall-cta .btn{width:auto}}
+
+html.wv-open{overflow:hidden}
+dialog.wv:not([open]){display:none}   /* also keeps it out of sight in an old browser that does not know the element */
+dialog.wv{position:fixed;inset:0;margin:0;padding:0;border:0;width:100%;max-width:none;height:100%;max-height:none;background:var(--paper);color:var(--ink);overflow:hidden}
+@supports (height:100dvh){dialog.wv{height:100dvh}}
+dialog.wv::backdrop{background:rgba(31,33,28,.8)}
+@media (min-width:900px) and (min-height:620px){dialog.wv{width:min(1180px,calc(100% - 3rem));height:min(920px,calc(100% - 3rem));margin:auto;border-radius:4px}}
+.wv-shell{display:flex;flex-direction:column;height:100%}
+.wv-head{flex:0 0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name close" "count close";align-items:center;column-gap:1rem;row-gap:.15rem;padding:.6rem var(--gutter);background:var(--olive);color:var(--cream)}
+.wv-name{grid-area:name;margin:0;font-family:var(--display);font-size:.9rem;line-height:1.1;text-transform:uppercase}
+.wv-count{grid-area:count;margin:0;font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.wv-close{grid-area:close;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 1.1rem;border:2px solid var(--line-light);border-radius:var(--radius);background:transparent;color:inherit;font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;line-height:1;cursor:pointer}
+.wv-close:hover{background:var(--cream);color:var(--olive)}
+.wv-close:focus-visible{outline-color:var(--cream)}
+@media (min-width:640px){.wv-head{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"name count close";padding-top:.75rem;padding-bottom:.75rem}.wv-name{font-size:1.1rem}.wv-count{text-align:right}}
+.wv-body{--wv-pad:clamp(1.1rem,3vw,2rem);flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:var(--wv-pad) var(--gutter) 2.5rem}
+.wv-step{max-width:1080px;margin:0 auto}
+.wv-step h2{font-size:clamp(1.5rem,4.4vw,2.4rem);margin:0 0 .5rem;outline:none}
+.wv-lede{color:var(--ink-soft);margin:0 0 1.25rem;max-width:56ch}
+.wv-tips{list-style:none;margin:0 0 1.5rem;padding:0;counter-reset:tip;display:grid;gap:.9rem;max-width:52rem}
+.wv-tips li{counter-increment:tip;position:relative;padding-left:2.6rem;line-height:1.5}
+.wv-tips li::before{content:counter(tip);position:absolute;left:0;top:-.15rem;font-family:var(--display);font-size:1.5rem;line-height:1.2;color:var(--rust)}
+@media (min-width:760px){.wv-tips{grid-template-columns:1fr 1fr;gap:1.1rem 2.5rem}}
+.wv-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.25rem 0 0}
+.wv-actions .btn{flex:1 1 100%}
+@media (min-width:640px){.wv-actions .btn{flex:0 1 auto}}
+.wv-actions .btn:disabled,.wv-actions .btn.busy{opacity:.7;cursor:progress}
+#wv-file:focus-visible + label{outline:3px solid var(--rust);outline-offset:3px}
+.wv-error{color:#8B1E1E;font-weight:500;font-size:.95rem;margin:.9rem 0 0}
+.wv-error[hidden]{display:none}
+.wv .fieldset{margin-bottom:1.1rem}
+.wv .pill .sw{flex:0 0 auto;width:14px;height:14px;margin-right:.5rem;border-radius:50%;border:1px solid rgba(36,35,30,.3)}
+.wv .pill input:checked + span .sw{border-color:rgba(245,239,223,.6)}
+.wv-cm{max-width:16rem;margin-bottom:.9rem}
+.wv-cm[hidden]{display:none}
+.wv-readout{font-size:.95rem;color:var(--ink-soft);margin:0}
+.wv-readout:empty{display:none}
+
+.wv-cols{display:grid;gap:1.25rem}
+.wv-cols > *{min-width:0}
+@media (min-width:900px){.wv-cols{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:2.5rem;align-items:start}}
+.wv-stage-wrap{display:flex;justify-content:center;background:var(--olive-deep)}
+.wv-stage{--ar:1.3333;position:relative;width:min(100%,calc(56vh * var(--ar)));aspect-ratio:var(--ar);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.wv-stage > img{width:100%;height:100%;display:block;pointer-events:none}
+.wv-stage[data-stage="place"]{overflow:hidden}
+.wv-step[data-step="3"] .wv-stage-wrap{position:sticky;top:calc(-1 * var(--wv-pad));z-index:3}   /* the wall stays in view while the choices scroll */
+@media (max-width:899px){
+  .wv-step[data-step="3"] .wv-stage-wrap{margin:0 calc(-1 * var(--gutter));box-shadow:0 6px 14px -8px rgba(0,0,0,.5)}
+  .wv-step[data-step="3"] .wv-stage{width:min(100%,calc(44vh * var(--ar)))}
+}
+.wv-line{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.wv-line line{vector-effect:non-scaling-stroke;stroke-linecap:round;fill:none}
+.wv-line .under{stroke:rgba(0,0,0,.6);stroke-width:5px}
+.wv-line .over{stroke:#fff;stroke-width:2px;stroke-dasharray:6 5}
+.wv-dot{position:absolute;z-index:2;width:48px;height:48px;margin:-24px 0 0 -24px;padding:0;border:0;border-radius:50%;background:transparent;cursor:grab;touch-action:none}
+.wv-dot::before{content:"";position:absolute;inset:12px;border-radius:50%;border:3px solid #fff;background:rgba(139,58,30,.35);box-shadow:0 0 0 2px rgba(0,0,0,.6),0 2px 6px rgba(0,0,0,.45)}
+.wv-dot::after{content:"";position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px 0 0 -2px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.7)}
+.wv-dot:active{cursor:grabbing}
+.wv-dot:focus-visible{outline:none}
+.wv-dot:focus-visible::before{box-shadow:0 0 0 2px rgba(0,0,0,.6),0 0 0 6px var(--rust)}
+.wv-loupe{position:absolute;z-index:4;top:8px;left:8px;width:132px;height:132px;border-radius:50%;border:3px solid #fff;box-shadow:0 4px 18px rgba(0,0,0,.55);pointer-events:none}
+.wv-loupe.right{left:auto;right:8px}
+.wv-loupe[hidden]{display:none}
+.wv-print{position:absolute;cursor:grab;touch-action:none;box-shadow:0 .5rem 1.1rem rgba(0,0,0,.4),0 1px 3px rgba(0,0,0,.35)}
+.wv-print.moving{cursor:grabbing}
+.wv-print:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.wv-print img{position:absolute;left:0;top:0;width:100%;height:100%;max-width:none;object-fit:cover;pointer-events:none}
+.wv-print.framed{box-shadow:0 .5rem 1.1rem rgba(0,0,0,.4),0 1px 3px rgba(0,0,0,.35),inset 0 0 0 1px rgba(0,0,0,.2)}
+.wv-print.framed img{outline:1px solid rgba(0,0,0,.28)}
+.wv-thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:.5rem}
+.wv-thumb{position:relative;display:block;margin:0;cursor:pointer}
+.wv-thumb input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+.wv-thumb .pic{display:block;aspect-ratio:3/4;background:var(--olive-deep);border:2px solid var(--line);border-radius:4px;overflow:hidden}
+.wv-thumb img{width:100%;height:100%;object-fit:contain}
+.wv-thumb .n{display:block;margin-top:.25rem;text-align:center;font-family:var(--mono);font-size:.72rem;letter-spacing:.1em}
+.wv-thumb:hover .pic{border-color:var(--ink)}
+.wv-thumb input:checked + .pic{border-color:var(--rust);box-shadow:0 0 0 2px var(--rust)}
+.wv-thumb input:focus-visible + .pic{outline:3px solid var(--rust);outline-offset:3px}
+.wv-summary{margin:0;padding:.9rem 1rem;background:var(--cream);border-left:3px solid var(--rust);font-size:.95rem;line-height:1.5}
+.wv-summary .what{display:block;font-family:var(--mono);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.3rem}
+.wv-summary strong{font-family:var(--display);font-weight:400;font-size:1.2rem}
+.wv-result{display:flex;justify-content:center;background:var(--olive-deep)}
+.wv-result img{width:auto;height:auto;max-width:100%;max-height:62vh}
+

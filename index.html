@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images-pw.pixieset.com">
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/site.css?v=3edea67ee3">
 <script>document.documentElement.className += ' js';</script>
 </head>
 <body>
@@ -99,6 +99,14 @@
           <p class="option-note">A frame is priced to the print and size you pick, so Tom quotes it in his reply.</p>
         </div>
       </div>
+      <div class="wall-cta" data-wall-cta hidden>
+        <div>
+          <p class="eyebrow">Not sure which size?</p>
+          <h3>See it on your wall.</h3>
+          <p class="muted">Take a photo of the room and the page shows any print on it, to scale, in each size and frame.</p>
+        </div>
+        <button type="button" class="btn btn-primary" data-wall-open>Try it on your wall</button>
+      </div>
     </div>
   </section>
 
@@ -126,7 +134,10 @@
           <h3>Print 01</h3>
           <p class="details">Colour or black and white. Three sizes, framed or unframed. <strong>Edition of 25 across all sizes, colour and black and white combined.</strong> Signed and numbered.</p>
           <p class="print-price">From <strong>$195</strong> <span class="muted">print only</span></p>
-          <a class="btn btn-primary" href="#enquire" data-print="Print 01">Enquire about this print</a>
+          <div class="print-actions">
+            <a class="btn btn-primary" href="#enquire" data-print="Print 01">Enquire about this print</a>
+            <button type="button" class="btn btn-ghost" data-wall-open="Print 01" hidden>See it on your wall</button>
+          </div>
         </article>
         <article class="print" id="print-02">
           <input class="v" type="radio" name="v-02" id="v-02-c" value="Colour" checked>
@@ -142,7 +153,10 @@
           <h3>Print 02</h3>
           <p class="details">Colour or black and white. Three sizes, framed or unframed. <strong>Edition of 25 across all sizes, colour and black and white combined.</strong> Signed and numbered.</p>
           <p class="print-price">From <strong>$195</strong> <span class="muted">print only</span></p>
-          <a class="btn btn-primary" href="#enquire" data-print="Print 02">Enquire about this print</a>
+          <div class="print-actions">
+            <a class="btn btn-primary" href="#enquire" data-print="Print 02">Enquire about this print</a>
+            <button type="button" class="btn btn-ghost" data-wall-open="Print 02" hidden>See it on your wall</button>
+          </div>
         </article>
         <article class="print" id="print-03">
           <input class="v" type="radio" name="v-03" id="v-03-c" value="Colour" checked>
@@ -158,7 +172,10 @@
           <h3>Print 03</h3>
           <p class="details">Colour or black and white. Three sizes, framed or unframed. <strong>Edition of 25 across all sizes, colour and black and white combined.</strong> Signed and numbered.</p>
           <p class="print-price">From <strong>$195</strong> <span class="muted">print only</span></p>
-          <a class="btn btn-primary" href="#enquire" data-print="Print 03">Enquire about this print</a>
+          <div class="print-actions">
+            <a class="btn btn-primary" href="#enquire" data-print="Print 03">Enquire about this print</a>
+            <button type="button" class="btn btn-ghost" data-wall-open="Print 03" hidden>See it on your wall</button>
+          </div>
         </article>
       </div>
 
@@ -171,7 +188,10 @@
           <h3>Print 04</h3>
           <p class="details">Colour. Three sizes, framed or unframed. <strong>Edition of 25 across all sizes.</strong> Signed and numbered.</p>
           <p class="print-price">From <strong>$195</strong> <span class="muted">print only</span></p>
-          <a class="btn btn-primary" href="#enquire" data-print="Print 04" data-version="Colour">Enquire about this print</a>
+          <div class="print-actions">
+            <a class="btn btn-primary" href="#enquire" data-print="Print 04" data-version="Colour">Enquire about this print</a>
+            <button type="button" class="btn btn-ghost" data-wall-open="Print 04" hidden>See it on your wall</button>
+          </div>
         </article>
         <article class="print" id="print-05">
           <div class="frame has-image ratio-4x5">
@@ -181,7 +201,10 @@
           <h3>Print 05</h3>
           <p class="details">Black and white. Three sizes, framed or unframed. <strong>Edition of 25 across all sizes.</strong> Signed and numbered.</p>
           <p class="print-price">From <strong>$195</strong> <span class="muted">print only</span></p>
-          <a class="btn btn-primary" href="#enquire" data-print="Print 05" data-version="Black and white">Enquire about this print</a>
+          <div class="print-actions">
+            <a class="btn btn-primary" href="#enquire" data-print="Print 05" data-version="Black and white">Enquire about this print</a>
+            <button type="button" class="btn btn-ghost" data-wall-open="Print 05" hidden>See it on your wall</button>
+          </div>
         </article>
       </div>
 
@@ -194,7 +217,10 @@
           <h3>Print 06</h3>
           <p class="details">Colour. Three sizes, framed or unframed. <strong>Edition of 25 across all sizes.</strong> Signed and numbered.</p>
           <p class="print-price">From <strong>$195</strong> <span class="muted">print only</span></p>
-          <a class="btn btn-primary" href="#enquire" data-print="Print 06" data-version="Colour">Enquire about this print</a>
+          <div class="print-actions">
+            <a class="btn btn-primary" href="#enquire" data-print="Print 06" data-version="Colour">Enquire about this print</a>
+            <button type="button" class="btn btn-ghost" data-wall-open="Print 06" hidden>See it on your wall</button>
+          </div>
         </article>
         <article class="print" id="print-07">
           <div class="frame has-image ratio-5x4">
@@ -204,7 +230,10 @@
           <h3>Print 07</h3>
           <p class="details">Black and white. Three sizes, framed or unframed. <strong>Edition of 25 across all sizes.</strong> Signed and numbered.</p>
           <p class="print-price">From <strong>$195</strong> <span class="muted">print only</span></p>
-          <a class="btn btn-primary" href="#enquire" data-print="Print 07" data-version="Black and white">Enquire about this print</a>
+          <div class="print-actions">
+            <a class="btn btn-primary" href="#enquire" data-print="Print 07" data-version="Black and white">Enquire about this print</a>
+            <button type="button" class="btn btn-ghost" data-wall-open="Print 07" hidden>See it on your wall</button>
+          </div>
         </article>
       </div>
     </div>
@@ -371,6 +400,126 @@
       </div>
     </div>
   </section>
+  <!-- See it on your wall. The visitor's photo is read in their own browser and is never uploaded.
+       The prints, sizes and frames it offers are read from this page by js/wall.js, so nothing here needs keeping in step. -->
+  <dialog class="wv" id="wall-view" data-private="wall=test" aria-labelledby="wv-title" data-site="prints.rustlercollective.com">
+    <div class="wv-shell">
+      <header class="wv-head">
+        <p class="wv-name" id="wv-title">See it on your wall</p>
+        <p class="wv-count" aria-live="polite">Step 1 of 3</p>
+        <button type="button" class="wv-close" data-wv-close>Close</button>
+      </header>
+      <div class="wv-body">
+
+        <section class="wv-step" data-step="1">
+          <h2 tabindex="-1">Take a photo of your wall.</h2>
+          <p class="wv-lede">Four things make the picture work.</p>
+          <ol class="wv-tips">
+            <li><strong>Stick a sheet of A4 paper on the wall,</strong> about where the print would hang. The page uses it to work out real sizes. No paper? Anything you can measure on that wall will do, like a door.</li>
+            <li><strong>Stand square to the wall,</strong> two or three big steps back, so the whole wall is in the shot.</li>
+            <li><strong>Hold the phone level,</strong> at about chest height. Tilting it skews the picture.</li>
+            <li><strong>Use daylight,</strong> or turn the lights on. No flash.</li>
+          </ol>
+          <div class="wv-actions">
+            <input class="sr-only" type="file" accept="image/*" id="wv-file">
+            <label class="btn btn-primary" for="wv-file">Take or choose a photo</label>
+            <button type="button" class="btn btn-ghost" data-wv-go="2" data-wv-keep hidden>Keep the photo I have</button>
+          </div>
+          <p class="wv-error" data-wv-error="1" role="alert" hidden>That file would not open. Try a JPG or PNG, or take the photo again.</p>
+          <p class="form-note">Your photo stays on your device. It is not uploaded anywhere.</p>
+        </section>
+
+        <section class="wv-step" data-step="2" hidden>
+          <h2 tabindex="-1">Show the page how big things are.</h2>
+          <p class="wv-lede"><span data-wv-how>Drag the two dots to each end of the paper&rsquo;s long side.</span> The zoomed circle helps you line them up.</p>
+          <div class="wv-cols">
+            <div class="wv-stage-wrap">
+              <div class="wv-stage" data-stage="measure">
+                <img alt="Your photo of the wall" draggable="false">
+                <svg class="wv-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line class="under"/><line class="over"/></svg>
+                <button type="button" class="wv-dot" data-dot="a" aria-label="First dot. Drag it, or use the arrow keys."></button>
+                <button type="button" class="wv-dot" data-dot="b" aria-label="Second dot. Drag it, or use the arrow keys."></button>
+                <canvas class="wv-loupe" width="132" height="132" aria-hidden="true" hidden></canvas>
+              </div>
+            </div>
+            <div class="wv-controls">
+              <fieldset class="fieldset">
+                <legend>What did you mark?</legend>
+                <div class="pills">
+                  <label class="pill"><input type="radio" name="wv-ref" value="29.7" data-fixed data-how="Drag the two dots to each end of the paper&rsquo;s long side." checked><span>A4 paper</span></label>
+                  <label class="pill"><input type="radio" name="wv-ref" value="204" data-how="Drag one dot to the top of the door and the other to the bottom. Most inside doors in Australia are 204 cm tall, so change the number if yours is different."><span>A door</span></label>
+                  <label class="pill"><input type="radio" name="wv-ref" value="" data-how="Drag the two dots to each end of the thing you measured, then type how long it is."><span>Something else</span></label>
+                </div>
+              </fieldset>
+              <div class="field wv-cm" hidden>
+                <label for="wv-cm">How long is it, in centimetres?</label>
+                <input id="wv-cm" type="number" inputmode="decimal" min="5" max="1000" step="0.1" value="29.7">
+                <p class="error">Type its length in centimetres, between 5 and 1000.</p>
+              </div>
+              <p class="wv-readout" aria-live="polite"></p>
+              <p class="wv-error" data-wv-error="2" role="alert" hidden></p>
+              <div class="wv-actions">
+                <button type="button" class="btn btn-primary" data-wv-go="3">Place the print</button>
+                <button type="button" class="btn btn-ghost" data-wv-go="1">Change the photo</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="wv-step" data-step="3" hidden>
+          <h2 tabindex="-1">Place the print.</h2>
+          <p class="wv-lede">Drag it to where it would hang, then try the other prints, sizes and frames.</p>
+          <div class="wv-cols">
+            <div class="wv-stage-wrap">
+              <div class="wv-stage" data-stage="place">
+                <img alt="Your photo of the wall" draggable="false">
+                <div class="wv-print" tabindex="0" role="group" aria-label="The print on your wall. Drag it, or use the arrow keys to move it."><img alt="" draggable="false"></div>
+              </div>
+            </div>
+            <div class="wv-controls">
+              <fieldset class="fieldset">
+                <legend>Print</legend>
+                <div class="wv-thumbs" data-wv-pick="print"></div>
+              </fieldset>
+              <fieldset class="fieldset" data-wv-versions>
+                <legend>Colour or black and white?</legend>
+                <div class="pills" data-wv-pick="version"></div>
+              </fieldset>
+              <fieldset class="fieldset">
+                <legend>Size</legend>
+                <div class="pills" data-wv-pick="size"></div>
+              </fieldset>
+              <fieldset class="fieldset">
+                <legend>Frame <span class="opt">optional</span></legend>
+                <div class="pills" data-wv-pick="frame"></div>
+              </fieldset>
+              <p class="wv-summary" aria-live="polite"></p>
+              <p class="form-note">Shown to scale from what you measured. It is a guide to size and placement, not an exact match for colour, crop or frame.</p>
+              <div class="wv-actions">
+                <button type="button" class="btn btn-primary" data-wv-enquire>Enquire about this print</button>
+                <button type="button" class="btn btn-ghost" data-wv-save>Save the picture</button>
+                <button type="button" class="btn btn-ghost" data-wv-go="2">Measure again</button>
+              </div>
+              <p class="wv-error" data-wv-error="3" role="alert" hidden>That picture could not be made. Try again.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="wv-step" data-step="4" hidden>
+          <h2 tabindex="-1">Your picture is ready.</h2>
+          <p class="wv-lede">On a phone, press and hold the picture to save it to your photos.</p>
+          <div class="wv-result"><img alt="Your wall with the print on it"></div>
+          <div class="wv-actions">
+            <a class="btn btn-primary" data-wv-download download="rustler-collective-on-my-wall.jpg">Download the picture</a>
+            <button type="button" class="btn btn-ghost" data-wv-share hidden>Share it</button>
+            <button type="button" class="btn btn-ghost" data-wv-enquire>Enquire about this print</button>
+            <button type="button" class="btn btn-ghost" data-wv-go="3">Back to the wall</button>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </dialog>
 </main>
 
 <footer class="site-footer">
@@ -410,6 +559,7 @@
     </div>
   </div>
 </footer>
-<script src="js/site.js" defer></script>
+<script src="js/site.js?v=17aad7b313" defer></script>
+<script src="js/wall.js?v=a407f0bb53" defer></script>
 </body>
 </html>
