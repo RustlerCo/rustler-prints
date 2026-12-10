@@ -55,7 +55,8 @@
       add(radio.getAttribute('data-only') || (img && /-bw/.test(img.getAttribute('src')) ? 'Black and white' : 'Colour'), img);
     }
     if (!versions.length) return null;
-    return { value: value, num: num, card: card, thumb: thumb ? thumb.getAttribute('src') : versions[0].src, versions: versions };
+    var h = one('h3', card), title = h ? h.textContent.replace(/\s+/g, ' ').trim() : '';   // the print's title, shown to the visitor. "Print 01" stays the name the form sends.
+    return { value: value, title: title || value, num: num, card: card, thumb: thumb ? thumb.getAttribute('src') : versions[0].src, versions: versions };
   }).filter(Boolean);
 
   var sizes = all('input[name="size"][data-price]', form).map(function (i) {
@@ -342,7 +343,7 @@
 
   function describe() {
     var v = state.print.versions[state.version];
-    return [state.print.value, v.name, state.size.label].concat(state.border ? [state.border.value] : [], [state.frame.value || 'No frame']);
+    return [state.print.title, v.name, state.size.label].concat(state.border ? [state.border.value] : [], [state.frame.value || 'No frame']);
   }
 
   function drawPlace() {
@@ -402,7 +403,7 @@
       img.src = p.thumb; img.alt = ''; img.loading = 'lazy';
       pic.appendChild(img);
       l.appendChild(i); l.appendChild(pic); l.appendChild(el('span', 'n', p.num));
-      i.setAttribute('aria-label', p.value);
+      i.setAttribute('aria-label', p.title === p.value ? p.value : p.value + ', ' + p.title);
       holder.appendChild(l);
       i.addEventListener('change', function () { if (i.checked) { choosePrint(p); drawPlace(); } });
       printInputs.push(i);
