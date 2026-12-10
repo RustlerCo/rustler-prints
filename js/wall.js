@@ -26,6 +26,8 @@
 
   var MAX_SIDE = 2000;   // the photo is worked on at this size at most, which keeps phones quick
   var FRAME_CM = 2;      // width of the drawn frame edge. A stand-in until the real frames are measured.
+  var BORDER_CM = 2.5;   // least white paper around the picture when a white border is chosen. A stand-in until Tom gives the real width.
+  var PAPER = '#FAF8F2'; // the paper's white
   var ZOOM = 3;          // how far the round magnifier enlarges
   var FILE_NAME = 'rustler-collective-on-my-wall.jpg';
 
@@ -67,6 +69,12 @@
     return { value: i.value, label: i.value.replace(/\s*frame$/i, ''), colour: (sw && sw.style.backgroundColor) || '#333' };
   }));
 
+  // white border or edge to edge: the two real choices from the enquiry form ("Not sure yet" is not something to draw)
+  var borders = all('input[name="border"]', form).filter(function (i) { return !/not sure/i.test(i.value); }).map(function (i) {
+    return { value: i.value, white: /border/i.test(i.value) };
+  });
+  var edge = borders.filter(function (x) { return !x.white; })[0] || null;
+
   if (!prints.length || !sizes.length) return;
 
   /* ---------- the pieces of the tool ---------- */
@@ -78,7 +86,7 @@
   var lines = all('.wv-line line'), loupe = one('.wv-loupe');
   var refs = all('input[name="wv-ref"]'), how = one('[data-wv-how]');
   var cmInput = one('#wv-cm'), cmField = one('.wv-cm'), readout = one('.wv-readout');
-  var pEl = one('.wv-print'), pImg = one('.wv-print img'), summary = one('.wv-summary'), versionSet = one('[data-wv-versions]');
+  var pEl = one('.wv-print'), pSheet = one('.wv-print .sheet'), pImg = one('.wv-print img'), summary = one('.wv-summary'), versionSet = one('[data-wv-versions]');
   var resImg = one('.wv-result img'), dl = one('[data-wv-download]'), shareBtn = one('[data-wv-share]');
 
   var state = {
@@ -86,6 +94,7 @@
     a: { x: .5, y: .4 }, b: { x: .5, y: .6 },     // the two dots, as fractions of the photo
     pxPerCm: 0,                                    // photo pixels to one centimetre of wall
     print: prints[0], version: 0, size: sizes[Math.min(1, sizes.length - 1)], frame: frames[0],
+    border: edge || borders[0] || null, borderPicked: false,   // edge to edge until the visitor chooses
     cx: .5, cy: .42,                               // centre of the print, as fractions of the photo
     result: '', shareFile: null
   };
@@ -113,7 +122,17 @@
     box.hidden = !msg;
   }
 
+  // A print whose edition has sold out (the page's edition counter marks its card) is not offered here either.
+  function soldOut(p) { return p.card.classList.contains('sold-out'); }
+  function offer() {
+    printInputs.forEach(function (i, n) { i.disabled = soldOut(prints[n]); i.parentNode.hidden = i.disabled; });
+    if (!soldOut(state.print)) return;
+    var next = prints.filter(function (p) { return !soldOut(p); })[0];
+    if (next) choosePrint(next);
+  }
+
   function open() {
+    offer();
     dlg.showModal();
     document.documentElement.classList.add('wv-open');
     show(state.work ? (state.pxPerCm ? 3 : 2) : 1);
@@ -314,9 +333,16 @@
     return { w: (p.w + 2 * f) * k, h: (p.h + 2 * f) * k, f: f * k };
   }
 
+  function onSheet() {        // where the picture sits on the paper, as fractions of the sheet
+    if (!state.border || !state.border.white) return { x: 0, y: 0, w: 1, h: 1 };   // edge to edge: it fills the paper and the overhang is trimmed
+    var v = state.print.versions[state.version], p = sheet();
+    var k = Math.min((p.w - 2 * BORDER_CM) / v.w, (p.h - 2 * BORDER_CM) / v.h), w = v.w * k, h = v.h * k;   // the whole picture, with white paper all round
+    return { x: (p.w - w) / 2 / p.w, y: (p.h - h) / 2 / p.h, w: w / p.w, h: h / p.h };
+  }
+
   function describe() {
     var v = state.print.versions[state.version];
-    return [state.print.value, v.name, state.size.label, state.frame.value || 'No frame'];
+    return [state.print.value, v.name, state.size.label].concat(state.border ? [state.border.value] : [], [state.frame.value || 'No frame']);
   }
 
   function drawPlace() {
@@ -329,8 +355,11 @@
     pEl.style.width = wf * 100 + '%'; pEl.style.height = hf * 100 + '%';
     pEl.style.background = state.frame.colour || 'transparent';
     pEl.classList.toggle('framed', !!state.frame.value);
-    pImg.style.left = b.f / b.w * 100 + '%'; pImg.style.top = b.f / b.h * 100 + '%';
-    pImg.style.width = (1 - 2 * b.f / b.w) * 100 + '%'; pImg.style.height = (1 - 2 * b.f / b.h) * 100 + '%';
+    pSheet.style.left = b.f / b.w * 100 + '%'; pSheet.style.top = b.f / b.h * 100 + '%';
+    pSheet.style.width = (1 - 2 * b.f / b.w) * 100 + '%'; pSheet.style.height = (1 - 2 * b.f / b.h) * 100 + '%';
+    var pic = onSheet();
+    pImg.style.left = pic.x * 100 + '%'; pImg.style.top = pic.y * 100 + '%';
+    pImg.style.width = pic.w * 100 + '%'; pImg.style.height = pic.h * 100 + '%';
     if (pImg.getAttribute('src') !== v.src) pImg.setAttribute('src', v.src);
     picture(v);
 
@@ -364,7 +393,7 @@
     return i;
   }
 
-  var printInputs = [], versionInputs = [], sizeInputs = [], frameInputs = [];
+  var printInputs = [], versionInputs = [], sizeInputs = [], borderInputs = [], frameInputs = [];
   (function () {
     var holder = one('[data-wv-pick="print"]');
     prints.forEach(function (p) {
@@ -380,6 +409,9 @@
     });
     var sh = one('[data-wv-pick="size"]');
     sizes.forEach(function (s) { sizeInputs.push(pill(sh, 'wv-size', s.label, '', function () { state.size = s; })); });
+    var bh = one('[data-wv-pick="border"]');
+    borders.forEach(function (x) { borderInputs.push(pill(bh, 'wv-border', x.value, '', function () { state.border = x; state.borderPicked = true; })); });
+    one('[data-wv-borders]').hidden = borders.length < 2;
     var fh = one('[data-wv-pick="frame"]');
     frames.forEach(function (f) { frameInputs.push(pill(fh, 'wv-frame', f.label, f.colour, function () { state.frame = f; })); });
   })();
@@ -396,6 +428,7 @@
     printInputs.forEach(function (i, n) { i.checked = prints[n] === state.print; });
     versionInputs.forEach(function (i, n) { i.checked = n === state.version; });
     sizeInputs.forEach(function (i, n) { i.checked = sizes[n] === state.size; });
+    borderInputs.forEach(function (i, n) { i.checked = borders[n] === state.border; });
     frameInputs.forEach(function (i, n) { i.checked = frames[n] === state.frame; });
   }
   buildVersions();
@@ -439,6 +472,7 @@
       if (chosen) chosen.dispatchEvent(new Event('change', { bubbles: true }));   // lets the form clear its own "pick a print" warning
       setRadio('version', v.name);
       setRadio('size', state.size.value);
+      if (state.borderPicked) setRadio('border', state.border.value);   // only if they chose one here: a default is not a choice
       all('input[name="frame"]', form).forEach(function (c) { c.checked = c.value === state.frame.value; });
       var notes = form.elements.notes, line = 'I tried this on my wall with the wall preview.';
       if (notes && !notes.value.trim()) notes.value = line;
@@ -471,12 +505,14 @@
     ctx.save();
     ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip();                 // the print never runs into the caption
     ctx.shadowColor = 'rgba(0,0,0,.42)'; ctx.shadowBlur = Math.max(6, b.w * .07); ctx.shadowOffsetY = Math.max(3, b.w * .03);
-    ctx.fillStyle = state.frame.colour || '#fff';
+    ctx.fillStyle = state.frame.colour || PAPER;
     ctx.fillRect(x, y, b.w, b.h);
     ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
     var ix = x + b.f, iy = y + b.f, iw = b.w - 2 * b.f, ih = b.h - 2 * b.f;
-    var k = Math.max(iw / img.naturalWidth, ih / img.naturalHeight), sw = iw / k, sh = ih / k;   // fill the sheet, trimming the overhang evenly
-    ctx.drawImage(img, (img.naturalWidth - sw) / 2, (img.naturalHeight - sh) / 2, sw, sh, ix, iy, iw, ih);
+    ctx.fillStyle = PAPER; ctx.fillRect(ix, iy, iw, ih);                                         // the paper
+    var pic = onSheet(), px = ix + pic.x * iw, py = iy + pic.y * ih, pw = pic.w * iw, ph = pic.h * ih;
+    var k = Math.max(pw / img.naturalWidth, ph / img.naturalHeight), sw = pw / k, sh = ph / k;   // fill that box, trimming any overhang evenly
+    ctx.drawImage(img, (img.naturalWidth - sw) / 2, (img.naturalHeight - sh) / 2, sw, sh, px, py, pw, ph);
     if (b.f) {
       ctx.lineWidth = Math.max(1, b.f * .08);
       ctx.strokeStyle = 'rgba(0,0,0,.28)'; ctx.strokeRect(ix, iy, iw, ih);

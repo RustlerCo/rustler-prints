@@ -323,6 +323,46 @@
   // ------------------------------------------------------------------
   var printForm = document.getElementById('print-form');
   if (printForm) setupPrintForm(printForm);
+  if (printForm) setupEditions(printForm);
+
+  // ------------------------------------------------------------------
+  // Edition counter: how many of each print are left.
+  // The numbers live in the "Editions" tab of the enquiries spreadsheet and are read through
+  // the same script that receives the enquiries, so changing a number there changes the page.
+  // If they cannot be read, each card keeps its plain "Edition of 25" line.
+  // ------------------------------------------------------------------
+  function setupEditions(form) {
+    var marks = Array.prototype.slice.call(document.querySelectorAll('.print [data-left]'));
+    var endpoint = form.getAttribute('data-endpoint');
+    if (!marks.length || !endpoint || !window.fetch) return;
+    var KEY = 'rc-editions';
+    function show(all) {
+      marks.forEach(function (m) {
+        var card = m.closest('.print'), name = 'Print ' + card.id.slice(6), e = all && all[name];
+        if (!e || !(e.size > 0) || !(e.left >= 0)) return;
+        var left = Math.min(e.size, Math.floor(e.left));
+        m.textContent = '';
+        if (left > 0) {
+          var n = document.createElement('strong'); n.textContent = left;
+          m.appendChild(n); m.appendChild(document.createTextNode(' of ' + e.size + ' left'));
+        } else {
+          m.textContent = 'Sold out';
+        }
+        card.classList.toggle('sold-out', left === 0);
+        var pick = form.querySelector('input[name="print"][value="' + name + '"]');
+        if (pick) { pick.disabled = left === 0; if (left === 0) pick.checked = false; }
+      });
+    }
+    try { var kept = JSON.parse(sessionStorage.getItem(KEY) || 'null'); if (kept) show(kept); } catch (err) {}
+    fetch(endpoint + '?editions=1')
+      .then(function (r) { return r.json(); })
+      .then(function (b) {
+        if (!b || !b.editions) return;
+        show(b.editions);
+        try { sessionStorage.setItem(KEY, JSON.stringify(b.editions)); } catch (err) {}
+      })
+      .catch(function () {});
+  }
 
   // ------------------------------------------------------------------
   // Mailing list sign-up. It sends to the same place as the enquiry form, and it
@@ -418,6 +458,7 @@
         print: picked(form, 'print')[0] || 'Not sure yet',
         version: picked(form, 'version')[0] || '',
         size: picked(form, 'size')[0] || 'Not chosen',
+        border: picked(form, 'border')[0] || '',
         price: sizeInput ? (sizeInput.getAttribute('data-price') || '') : '',
         frame: picked(form, 'frame')[0] || '',
         wall: val(form, 'wall'), deliver: val(form, 'deliver'),
@@ -445,6 +486,7 @@
       L.push('Print: ' + d.print);
       if (d.version) L.push('Version: ' + d.version);
       L.push('Size: ' + d.size);
+      if (d.border) L.push('Border: ' + d.border);
       if (d.edition) L.push('Edition: ' + d.edition);
       L.push('Frame: ' + (d.frame || 'No frame, print only'));
       if (d.wall) L.push('Where it will hang: ' + d.wall);

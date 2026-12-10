@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images-pw.pixieset.com">
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=3edea67ee3">
+<link rel="stylesheet" href="css/site.css?v=97d3c7d47e">
 <script>document.documentElement.className += ' js';</script>
 </head>
 <body>
@@ -87,6 +87,7 @@
             <li><span class="num">03</span> <span><strong>51 &times; 76 cm</strong> <span class="muted">(20 &times; 30 in)</span><br><span class="muted small">A living-room wall on its own.</span></span> <span class="price">$595</span></li>
           </ul>
           <p class="option-note">Prices are for the print on its own, gicl&eacute;e printed on fine art paper, in Australian dollars. Delivery is charged on top, and Tom quotes it in his reply.</p>
+          <p class="option-note"><strong>White border or edge to edge.</strong> Have the picture printed with a white border around it, or right to the edge of the paper. Say which when you enquire.</p>
         </div>
         <div>
           <h3>Frames <span class="opt">optional</span></h3>
@@ -132,6 +133,7 @@
             <label for="v-01-b">Black &amp; white</label>
           </div>
           <h3>Print 01</h3>
+          <p class="print-left" data-left>Edition of 25</p>
           <p class="details">Colour or black and white. Three sizes, framed or unframed. <strong>Edition of 25 across all sizes, colour and black and white combined.</strong> Signed and numbered.</p>
           <p class="print-price">From <strong>$195</strong> <span class="muted">print only</span></p>
           <div class="print-actions">
@@ -151,6 +153,7 @@
             <label for="v-02-b">Black &amp; white</label>
           </div>
           <h3>Print 02</h3>
+          <p class="print-left" data-left>Edition of 25</p>
           <p class="details">Colour or black and white. Three sizes, framed or unframed. <strong>Edition of 25 across all sizes, colour and black and white combined.</strong> Signed and numbered.</p>
           <p class="print-price">From <strong>$195</strong> <span class="muted">print only</span></p>
           <div class="print-actions">
@@ -170,6 +173,7 @@
             <label for="v-03-b">Black &amp; white</label>
           </div>
           <h3>Print 03</h3>
+          <p class="print-left" data-left>Edition of 25</p>
           <p class="details">Colour or black and white. Three sizes, framed or unframed. <strong>Edition of 25 across all sizes, colour and black and white combined.</strong> Signed and numbered.</p>
           <p class="print-price">From <strong>$195</strong> <span class="muted">print only</span></p>
           <div class="print-actions">
@@ -186,6 +190,7 @@
           </div>
           <p class="only">Colour only</p>
           <h3>Print 04</h3>
+          <p class="print-left" data-left>Edition of 25</p>
           <p class="details">Colour. Three sizes, framed or unframed. <strong>Edition of 25 across all sizes.</strong> Signed and numbered.</p>
           <p class="print-price">From <strong>$195</strong> <span class="muted">print only</span></p>
           <div class="print-actions">
@@ -199,6 +204,7 @@
           </div>
           <p class="only">Black and white only</p>
           <h3>Print 05</h3>
+          <p class="print-left" data-left>Edition of 25</p>
           <p class="details">Black and white. Three sizes, framed or unframed. <strong>Edition of 25 across all sizes.</strong> Signed and numbered.</p>
           <p class="print-price">From <strong>$195</strong> <span class="muted">print only</span></p>
           <div class="print-actions">
@@ -215,6 +221,7 @@
           </div>
           <p class="only">Colour only</p>
           <h3>Print 06</h3>
+          <p class="print-left" data-left>Edition of 25</p>
           <p class="details">Colour. Three sizes, framed or unframed. <strong>Edition of 25 across all sizes.</strong> Signed and numbered.</p>
           <p class="print-price">From <strong>$195</strong> <span class="muted">print only</span></p>
           <div class="print-actions">
@@ -228,6 +235,7 @@
           </div>
           <p class="only">Black and white only</p>
           <h3>Print 07</h3>
+          <p class="print-left" data-left>Edition of 25</p>
           <p class="details">Black and white. Three sizes, framed or unframed. <strong>Edition of 25 across all sizes.</strong> Signed and numbered.</p>
           <p class="print-price">From <strong>$195</strong> <span class="muted">print only</span></p>
           <div class="print-actions">
@@ -279,6 +287,16 @@
                 <label class="pill"><input type="radio" name="size" value="41 x 51 cm (16 x 20 in)" data-price="345"><span>41 &times; 51 cm &middot; $345</span></label>
                 <label class="pill"><input type="radio" name="size" value="51 x 76 cm (20 x 30 in)" data-price="595"><span>51 &times; 76 cm &middot; $595</span></label>
                 <label class="pill"><input type="radio" name="size" value="Not sure yet"><span>Not sure yet</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="fieldset">
+              <legend>White border or edge to edge? <span class="opt">optional</span></legend>
+              <p class="hint">A white border shows the whole picture with white paper around it. Edge to edge fills the paper, which can trim a little off the picture.</p>
+              <div class="pills">
+                <label class="pill"><input type="radio" name="border" value="White border"><span>White border</span></label>
+                <label class="pill"><input type="radio" name="border" value="Edge to edge"><span>Edge to edge</span></label>
+                <label class="pill"><input type="radio" name="border" value="Not sure yet"><span>Not sure yet</span></label>
               </div>
             </fieldset>
 
@@ -473,7 +491,7 @@
             <div class="wv-stage-wrap">
               <div class="wv-stage" data-stage="place">
                 <img alt="Your photo of the wall" draggable="false">
-                <div class="wv-print" tabindex="0" role="group" aria-label="The print on your wall. Drag it, or use the arrow keys to move it."><img alt="" draggable="false"></div>
+                <div class="wv-print" tabindex="0" role="group" aria-label="The print on your wall. Drag it, or use the arrow keys to move it."><span class="sheet"><img alt="" draggable="false"></span></div>
               </div>
             </div>
             <div class="wv-controls">
@@ -489,12 +507,16 @@
                 <legend>Size</legend>
                 <div class="pills" data-wv-pick="size"></div>
               </fieldset>
+              <fieldset class="fieldset" data-wv-borders>
+                <legend>White border or edge to edge?</legend>
+                <div class="pills" data-wv-pick="border"></div>
+              </fieldset>
               <fieldset class="fieldset">
                 <legend>Frame <span class="opt">optional</span></legend>
                 <div class="pills" data-wv-pick="frame"></div>
               </fieldset>
               <p class="wv-summary" aria-live="polite"></p>
-              <p class="form-note">Shown to scale from what you measured. It is a guide to size and placement, not an exact match for colour, crop or frame.</p>
+              <p class="form-note">Shown to scale from what you measured. It is a guide to size and placement, not an exact match for colour, border, crop or frame.</p>
               <div class="wv-actions">
                 <button type="button" class="btn btn-primary" data-wv-enquire>Enquire about this print</button>
                 <button type="button" class="btn btn-ghost" data-wv-save>Save the picture</button>
@@ -559,7 +581,7 @@
     </div>
   </div>
 </footer>
-<script src="js/site.js?v=17aad7b313" defer></script>
-<script src="js/wall.js?v=a407f0bb53" defer></script>
+<script src="js/site.js?v=9160313f59" defer></script>
+<script src="js/wall.js?v=788fb34c29" defer></script>
 </body>
 </html>

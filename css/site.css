@@ -378,6 +378,11 @@ p{margin:0 0 1em}
 .versions + h3,.only + h3,.print .frame + h3{margin-top:1rem}   /* public page: the heading follows the switch directly */
 .print h3 .placeholder{font-size:.82rem}
 .print .details{margin:0 0 1.1rem;font-size:.95rem}
+.print-left{font-family:var(--mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;margin:0 0 .7rem;min-height:1.6rem;display:flex;align-items:baseline;gap:.4rem}   /* how many of the edition are left */
+.print-left strong{font-family:var(--display);font-weight:400;font-size:1.25rem;line-height:1;letter-spacing:0;color:var(--rust)}
+.print.sold-out .print-left{color:var(--rust-dark)}
+.print.sold-out .print-actions{display:none}
+.pill input:disabled + span{opacity:.45;cursor:not-allowed;text-decoration:line-through}
 .print .btn{margin-top:auto;align-self:flex-start}
 .contact-head .head-alt .btn{margin-top:.5rem}
 .option-cols{display:grid;gap:1.5rem}
@@ -516,9 +521,11 @@ dialog.wv::backdrop{background:rgba(31,33,28,.8)}
 .wv-print:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .wv-print img{position:absolute;left:0;top:0;width:100%;height:100%;max-width:none;object-fit:cover;pointer-events:none}
 .wv-print.framed{box-shadow:0 .5rem 1.1rem rgba(0,0,0,.4),0 1px 3px rgba(0,0,0,.35),inset 0 0 0 1px rgba(0,0,0,.2)}
-.wv-print.framed img{outline:1px solid rgba(0,0,0,.28)}
+.wv-print .sheet{position:absolute;overflow:hidden;background:#FAF8F2;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}   /* the paper: the picture sits on it, with or without a white border */
+.wv-print.framed .sheet{outline:1px solid rgba(0,0,0,.28)}
 .wv-thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:.5rem}
 .wv-thumb{position:relative;display:block;margin:0;cursor:pointer}
+.wv-thumb[hidden]{display:none}
 .wv-thumb input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
 .wv-thumb .pic{display:block;aspect-ratio:3/4;background:var(--olive-deep);border:2px solid var(--line);border-radius:4px;overflow:hidden}
 .wv-thumb img{width:100%;height:100%;object-fit:contain}
